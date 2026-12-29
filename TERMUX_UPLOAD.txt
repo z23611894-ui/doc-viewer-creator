@@ -1,0 +1,19 @@
+أوامر رفع مشروع CodeBox إلى مستودع GitHub جديد من Termux
+
+1) نزّل CodeBoxAndroid-project.zip وضعه في مجلد Downloads.
+2) نفّذ الأوامر التالية:
+
+termux-setup-storage
+pkg install -y unzip git gh
+DEST="$HOME/CodeBoxAndroid_upload_$(date +%Y%m%d_%H%M%S)"
+mkdir -p "$DEST"
+unzip -q "$HOME/storage/downloads/CodeBoxAndroid-project.zip" -d "$DEST"
+cd "$DEST/CodeBoxAndroid"
+gh auth status
+bash create_github_repo.sh CodeBoxAndroid
+
+إذا ظهر أن اسم CodeBoxAndroid مستخدم، غيّر الاسم في آخر أمر، مثلاً:
+bash create_github_repo.sh CodeBoxAndroid-2026
+
+السكربت ينشئ مستودعاً خاصاً (Private) ويدفع المصدر إليه. لا يشغّل Gradle ولا يبني APK على الهاتف.
+بعد الرفع: افتح المستودع في GitHub ثم Actions، وافتح تشغيل Build CodeBox Android APK، ونزّل Artifact باسم CodeBox-debug-apk بعد نجاحه.
